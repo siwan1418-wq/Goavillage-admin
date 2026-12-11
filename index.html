@@ -49,7 +49,7 @@ th{font-size:12px;color:var(--soft)}
   </div>
 </div>
 <div id="app" hidden>
-<header><h1>고아산 빌리지 관리자</h1><span class="soft" id="who"></span><button id="refresh">새로고침</button><button id="out">로그아웃</button></header>
+<header><h1>고아산 빌리지 관리자</h1><span class="soft" id="who"></span><button id="chpw">비밀번호 변경</button><button id="refresh">새로고침</button><button id="out">로그아웃</button></header>
 <main>
 <nav id="tabs"></nav>
 <section id="t-home"></section>
@@ -99,6 +99,13 @@ $('go').onclick=guard(async function(){
   show(r.data.user.email);
 });
 $('pw').addEventListener('keydown',function(e){if(e.key==='Enter')$('go').click();});
+$('chpw').onclick=guard(async function(){
+  var v=prompt('새 비밀번호를 입력하세요');
+  if(!v)return;
+  var r=await sb.auth.updateUser({password:v+PIN_SUFFIX});
+  if(r.error){msg('실패: '+r.error.message);return;}
+  msg('비밀번호를 바꿨어요');
+});
 $('out').onclick=async function(){await sb.auth.signOut();location.reload();};
 $('refresh').onclick=guard(async function(){await loadAll();render();msg('새로고침했어요');});
 async function show(email){
